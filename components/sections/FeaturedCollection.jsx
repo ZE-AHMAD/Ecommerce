@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +16,7 @@ const collections = [
     image: "/hero-mode.jpg",
     description: "Refined tailoring for the modern gentleman.",
     objectPosition: "50% 20%",
+    href: "/men",
   },
   {
     title: "WOMEN",
@@ -22,13 +24,15 @@ const collections = [
     image: "/foxy.png",
     description: "Elegant silhouettes, timeless grace.",
     objectPosition: "50% 40%",
+    href: "/women",
   },
   {
     title: "JOURNAL",
     number: "03",
-    image: "/Hero.png",
+    image: "/hero.jpg",
     description: "Stories from the world of fashion.",
     objectPosition: "50% 50%",
+    href: "/journal",
   },
 ];
 
@@ -107,7 +111,7 @@ const FeaturedCollection = () => {
 
       <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8">
         {collections.map((item, i) => (
-          <div key={i} className="fc-card group relative cursor-pointer">
+          <Link key={i} href={item.href} className="fc-card group block relative cursor-pointer">
             <div className="relative mb-6 h-[55vh] w-full overflow-hidden md:h-[65vh]">
               <Image
                 src={item.image}
@@ -130,7 +134,7 @@ const FeaturedCollection = () => {
                 {item.description}
               </p>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

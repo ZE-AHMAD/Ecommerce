@@ -5,67 +5,16 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { products } from "@/data/products";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const products = [
-  {
-    id: 1,
-    title: "Merino Overcoat",
-    number: "01",
-    description: "Luxurious merino wool overcoat with a tailored silhouette.",
-    image: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&q=80",
-  },
-  {
-    id: 2,
-    title: "Pleated Silk Gown",
-    number: "02",
-    description: "Elegant pleated silk gown for timeless sophistication.",
-    image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=80",
-  },
-  {
-    id: 3,
-    title: "Italian Trousers",
-    number: "03",
-    description: "Expertly crafted Italian trousers with a modern fit.",
-    image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
-  },
-  {
-    id: 4,
-    title: "Textured Knit",
-    number: "04",
-    description: "Premium textured knitwear for refined comfort.",
-    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80",
-  },
-  {
-    id: 5,
-    title: "Structured Tote",
-    number: "05",
-    description: "Architectural tote bag in smooth Italian leather.",
-    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80",
-  },
-  {
-    id: 6,
-    title: "Peak-Lapel Blazer",
-    number: "06",
-    description: "Sharp peak-lapel blazer for the discerning wardrobe.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-  },
-  {
-    id: 7,
-    title: "Cashmere Scarf",
-    number: "07",
-    description: "Ultra-soft cashmere scarf in pure neutral tones.",
-    image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=600&q=80",
-  },
-  {
-    id: 8,
-    title: "Slim Chelsea Boot",
-    number: "08",
-    description: "Hand-finished Chelsea boot in polished leather.",
-    image: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80",
-  },
-];
+const bestSellers = products.slice(0, 8).map((p, i) => ({
+  ...p,
+  number: String(i + 1).padStart(2, "0"),
+  description: p.description.split(".")[0] + ".",
+}));
 
 const BestSeller = () => {
   const sectionRef = useRef(null);
@@ -117,8 +66,12 @@ const BestSeller = () => {
       </div>
 
       <div ref={trackRef} className="flex gap-10 px-6 sm:px-10 lg:px-20">
-        {products.map((item, i) => (
-          <div key={i} className="fc-card group relative cursor-pointer min-w-[350px] md:min-w-[400px] lg:min-w-[450px]">
+        {bestSellers.map((item) => (
+          <Link
+            key={item.id}
+            href={`/product/${item.id}`}
+            className="fc-card group block relative cursor-pointer min-w-[350px] md:min-w-[400px] lg:min-w-[450px]"
+          >
             <div className="relative mb-6 h-[55vh] w-full overflow-hidden md:h-[65vh]">
               <Image
                 src={item.image}
@@ -140,7 +93,7 @@ const BestSeller = () => {
                 {item.description}
               </p>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
@@ -148,4 +101,3 @@ const BestSeller = () => {
 };
 
 export default BestSeller;
-

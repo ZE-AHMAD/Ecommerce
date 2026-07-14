@@ -5,54 +5,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import Image from "next/image";
-
+import Link from "next/link";
+import { products } from "@/data/products";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const products = [
-    {
-        id: 1,
-        title: "Wool Overcoat",
-        category: "Outerwear",
-        price: "$2,450",
-        image: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&q=80",
-    },
-    {
-        id: 2,
-        title: "Silk Evening Gown",
-        category: "Dresses",
-        price: "$3,800",
-        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=80",
-    },
-    {
-        id: 3,
-        title: "Tailored Trousers",
-        category: "Bottoms",
-        price: "$980",
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
-    },
-    {
-        id: 4,
-        title: "Cashmere Sweater",
-        category: "Knitwear",
-        price: "$1,650",
-        image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80",
-    },
-    {
-        id: 5,
-        title: "Leather Tote",
-        category: "Accessories",
-        price: "$2,200",
-        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80",
-    },
-    {
-        id: 6,
-        title: "Structured Blazer",
-        category: "Suits",
-        price: "$2,980",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    },
-];
+const showcaseProducts = products.slice(0, 6);
 
 const ProductShowcase = () => {
     const sectionRef = useRef(null)
@@ -129,10 +87,11 @@ const ProductShowcase = () => {
 
             <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-10 md:gap-6 lg:gap-8">
                 {
-                    products.map((item, i) => {
-                        return <div
+                    showcaseProducts.map((item, i) => (
+                        <Link
                             key={i}
-                            className="fc-card group relative cursor-pointer"
+                            href={`/product/${item.id}`}
+                            className="fc-card group block relative cursor-pointer"
                         >
                             <div className="relative mb-6 h-[55vh] w-full overflow-hidden md:h-[65vh]">
                                 <Image
@@ -140,7 +99,6 @@ const ProductShowcase = () => {
                                     alt={item.title}
                                     fill
                                     className="fc-image object-cover transition-transform duration-700 group-hover:scale-110"
-                                    style={{ objectPosition: item.objectPosition }}
                                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                 />
                                 <div className="absolute inset-0 bg-black/20 transition-opacity duration-500 group-hover:opacity-0" />
@@ -153,12 +111,11 @@ const ProductShowcase = () => {
                                     {item.title}
                                 </h3>
                                 <p className="max-w-xs text-sm leading-relaxed text-white/50">
-                                    {item.price}
+                                    ${item.price.toLocaleString()}
                                 </p>
                             </div>
-                        </div>
-
-                    })
+                        </Link>
+                    ))
                 }
             </div>
         </section>

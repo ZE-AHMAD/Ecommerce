@@ -114,11 +114,8 @@ const Hero = () => {
               Shop Collection
             </button>
 
-            <button className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/70 transition-all duration-300 hover:text-white">
-              <span>Explore Lookbook</span>
-              <span ref={arrowref} className="inline-block">
-                →
-              </span>
+            <button className="gap-2 text-xs uppercase tracking-[0.3em] text-white transition-all duration-300 hover:text-white cursor-pointer">
+              Explore Lookbook
             </button>
           </div>
         </div>

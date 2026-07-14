@@ -5,6 +5,7 @@ import ProductShowcase from "@/components/sections/ProductShowcase";
 import Story from "@/components/sections/Story";
 import BestSeller from "@/components/sections/BestSeller";
 import EditorialCampaign from "@/components/sections/EditorialCampaign";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -16,7 +17,8 @@ export default function Home() {
       <ProductShowcase/>
       <Story/>
       <BestSeller/>
-      <EditorialCampaign/>
+        <EditorialCampaign />
+        <Footer/>
     </div>
     </>
   );

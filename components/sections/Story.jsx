@@ -20,17 +20,17 @@ const Story = () => {
             },
         });
 
-        tl.from(".story-eyebrow", { y: 20, opacity: 0, duration: 0.2, ease: "power3.out" })
-          .from(".story-heading", { y: 50, opacity: 0, duration: 0.3, ease: "power3.out" }, "-=0.3")
-          .from(".story-divider", { scaleX: 0, duration: 0.4, ease: "power3.out", transformOrigin: "left center" }, "-=0.4")
-          .from(".story-body", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, "-=0.4")
-          .from(".story-stat", { y: 20, opacity: 0, stagger: 0.6, duration: 0.6, ease: "power3.out" }, "-=0.3")
+        tl.from(".story-eyebrow", { y: 20, opacity: 0, duration: 0.1, ease: "power3.out" })
+          .from(".story-heading", { y: 50, opacity: 0, duration: 0.2, ease: "power3.out" }, "-=0.3")
+          .from(".story-divider", { scaleX: 0, duration: 0.3, ease: "power3.out", transformOrigin: "left center" }, "-=0.4")
+          .from(".story-body", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, "-=0.4")
+          .from(".story-stat", { y: 20, opacity: 0, stagger: 0.5, duration: 0.5, ease: "power3.out" }, "-=0.3")
           .from(imageWrapRef.current, {
               scale: 1.2,
               opacity: 0,
               duration: 0.7,
               ease: "power3.out"
-          }, "-=0.6");
+          }, "-=0.3");
     }, { scope: sectionRef })
 
     return (
@@ -73,7 +73,7 @@ const Story = () => {
                         src="/hero.jpg"
                         alt="Our atelier"
                         fill
-                        className="object-cover pr-24"
+                        className="object-cover lg:pr-24"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                     />
                 </div>
